@@ -94,6 +94,10 @@ cuatrimestres, siguiendo el criterio de los datos utilizados:
 | **PRIMER CUATRIMESTRE** (Descriptiva, Probabilidades y VA) | Muestra histórica **pre-cargada** (n = 100 consultas) | Frecuencias sin agrupar y agrupadas, histograma + polígono, ojiva, tallo-hoja, moda y asimetría, medidas de posición y dispersión (con P10/P90), CV por doctor y box-plot; probabilidades con el modelo normal, binomial (P(X=k), F(k), E(X), V(X)), Ley de los Grandes Números, distribución muestral de la media (TCL), test t e IC 95% para la media, test z e IC 95% para la proporción |
 | **SEGUNDO CUATRIMESTRE** (Bivariada, Correlación y Regresión) | **Datos en vivo** (turnos reales atendidos) | Espera y demora, tabla de contingencia, asociación lineal (covarianza, Pearson, R², Spearman), dispersión con recta y centroide, outliers por residuos, regresión X sobre Y con `r² = b_yx·b_xy`, calibración del modelo, inferencia sobre la pendiente β, ANOVA, residuos, box-plots y outliers de Tukey reales, probabilidades de la operación y conclusiones socio-técnicas |
 
+Las conclusiones socio-técnicas cierran el panel integrando ambos cuatrimestres y cada una indica
+el conjunto de datos del que proviene: la muestra histórica (primer cuatrimestre) o la operación
+en vivo (segundo cuatrimestre).
+
 Nota: el **Percentil 90** aparece con dos estimadores distintos y diferenciados en el panel:
 `P90 muestral` (interpolación sobre los datos ordenados) y `Percentil 90 del modelo
 normal` (`μ + z₀.₉₀·σ`), ambos dentro del primer cuatrimestre.

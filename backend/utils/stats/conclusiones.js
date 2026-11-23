@@ -22,12 +22,12 @@ function generarConclusiones(descriptiva, regresion, turnos) {
     const mE = regresion.modelo_edad;
     const infE = regresion.inferencia_edad || {};
     c.push(
-        `La edad del paciente explica el ${r2(mE.r2 * 100)}% de la variabilidad del tiempo de atención (R² = ${r2(mE.r2)}), ` +
+        `En la muestra histórica (n = 100), la edad del paciente explica el ${r2(mE.r2 * 100)}% de la variabilidad del tiempo de atención (R² = ${r2(mE.r2)}), ` +
         `con una correlación de Pearson ${regresion.sentido_edad.toLowerCase()} y de fuerza ${regresion.fuerza_edad.toLowerCase()} (r = ${r2(mE.r)}).`
     );
     if (infE.significativo) {
         c.push(
-            `El test t de la pendiente rechaza H0 con valor p ${infE.p_valor < 0.0001 ? '< 0.0001' : r2(infE.p_valor)} (α = 0.05): ` +
+            `El test t de la pendiente sobre la muestra histórica rechaza H0 con valor p ${infE.p_valor < 0.0001 ? '< 0.0001' : r2(infE.p_valor)} (α = 0.05): ` +
             `la relación edad-tiempo es estadísticamente significativa, por lo que agendar turnos según la edad es una política válida; ` +
             `el IC 95% de la pendiente es [${r2(infE.ic_pendiente[0])} ; ${r2(infE.ic_pendiente[1])}] minutos por año de edad.`
         );
@@ -39,7 +39,7 @@ function generarConclusiones(descriptiva, regresion, turnos) {
     const rMejor = mE.r >= mX.r ? mE.r : mX.r;
     const rPeor = mE.r >= mX.r ? mX.r : mE.r;
     c.push(
-        `Comparando ambas hipótesis, la variable con mayor capacidad predictiva es ${mejorVar} (r = ${r2(rMejor)}) ` +
+        `Comparando ambas hipótesis sobre la muestra histórica, la variable con mayor capacidad predictiva es ${mejorVar} (r = ${r2(rMejor)}) ` +
         `frente a ${peorVar} (r = ${r2(rPeor)}), por lo que la agenda debe dimensionarse priorizando ${mejorVar}.`
     );
 
@@ -52,11 +52,11 @@ function generarConclusiones(descriptiva, regresion, turnos) {
         );
     } else if (cvG !== null && cvG <= 30) {
         c.push(
-            `El CV global es ${cvG}% (entre 15% y 30%): existe variabilidad moderada, por lo que conviene acompañar la media (${r2(g.media)} min) con la mediana (${r2(descriptiva.medidas_posicion ? descriptiva.medidas_posicion.mediana : null)} min) y el IQR para dimensionar los turnos.`
+            `El CV global de la muestra histórica es ${cvG}% (entre 15% y 30%): existe variabilidad moderada, por lo que conviene acompañar la media (${r2(g.media)} min) con la mediana (${r2(descriptiva.medidas_posicion ? descriptiva.medidas_posicion.mediana : null)} min) y el IQR para dimensionar los turnos.`
         );
     } else if (cvG !== null) {
         c.push(
-            `El CV global es ${cvG}% (> 30%): la dispersión es alta y la media NO es representativa; la agenda debe basarse en la mediana y los cuartiles, con bloques diferenciados por perfil de paciente.`
+            `El CV global de la muestra histórica es ${cvG}% (> 30%): la dispersión es alta y la media NO es representativa; la agenda debe basarse en la mediana y los cuartiles, con bloques diferenciados por perfil de paciente.`
         );
     }
 
@@ -64,7 +64,7 @@ function generarConclusiones(descriptiva, regresion, turnos) {
     const docBajo = [...descriptiva.doctores].sort((a, b) => a.cv - b.cv)[0];
     if (docAlto && docBajo) {
         c.push(
-            `El doctor con mayor inconsistencia es ${docAlto.medico} (${docAlto.especialidad}) con CV ${r2(docAlto.cv)}% (riesgo ${docAlto.nivel_riesgo.toLowerCase()}), ` +
+            `El doctor con mayor inconsistencia en la muestra histórica es ${docAlto.medico} (${docAlto.especialidad}) con CV ${r2(docAlto.cv)}% (riesgo ${docAlto.nivel_riesgo.toLowerCase()}), ` +
             `mientras que ${docBajo.medico} es el más predecible (CV ${r2(docBajo.cv)}%); se recomienda dar más margen entre turnos al primero y turnos seriados al segundo.`
         );
     }
@@ -74,7 +74,7 @@ function generarConclusiones(descriptiva, regresion, turnos) {
         const desc = regresion.outliers.map(o =>
             `${o.info.medico || 'médico'} (edad ${o.x}, residuo ${r2(o.residuo)} min)`).join('; ');
         c.push(
-            `Se detectaron ${regresion.outliers.length} casos atípicos (|e| > 2·se): ${desc}; clínicamente corresponden a consultas excepcionales (urgencias o trámites rápidos) que deben auditarse por separado y no deben distorsionar la agenda estándar.`
+            `Se detectaron ${regresion.outliers.length} casos atípicos en la muestra histórica (|e| > 2·se): ${desc}; clínicamente corresponden a consultas excepcionales (urgencias o trámites rápidos) que deben auditarse por separado y no deben distorsionar la agenda estándar.`
         );
     }
 
@@ -105,8 +105,8 @@ function generarConclusiones(descriptiva, regresion, turnos) {
     // --- 5. Calibración del modelo ---
     const cal = turnos.regresion_calibracion || {};
     if (cal.r !== undefined && cal.r !== null) {
-        const calidad = cal.r >= 0.8 ? 'alta (el modelo predice muy bien)' :
-            cal.r >= 0.5 ? 'media (aceptable pero mejorable)' : 'baja (reestimar el modelo)';
+        const calidad = cal.r >= 0.8 ? 'alta — el modelo predice muy bien' :
+            cal.r >= 0.5 ? 'media — aceptable pero mejorable' : 'baja — conviene reestimar el modelo';
         c.push(
             `La correlación entre el tiempo estimado y el real es r = ${r2(cal.r)} (calibración ${calidad}), ` +
             `lo que valida la predicción por edad como herramienta operativa de agendamiento.`
