@@ -89,7 +89,7 @@ const statsRenderer = {
             tabla.appendChild(tbody);
             posContainer.appendChild(tabla);
 
-            const nota = UI.el('p', null, 'Los percentiles P10 y P90 son muestrales (interpolación sobre los datos ordenados). El "Percentil 90 del modelo normal" de la tabla de Probabilidades (Unidad 2) es otro estimador: μ + z₀.₉₀·σ.');
+            const nota = UI.el('p', null, 'Los percentiles P10 y P90 son muestrales (interpolación sobre los datos ordenados). El "Percentil 90 del modelo normal" de la tabla de Probabilidades es otro estimador: μ + z₀.₉₀·σ.');
             nota.style.fontSize = '0.8rem';
             nota.style.opacity = '0.75';
             posContainer.appendChild(nota);
@@ -777,7 +777,7 @@ const statsRenderer = {
 
         if (p.binomial && p.binomial.tabla) {
             tbody.appendChild(fila('', ''));
-            tbody.appendChild(fila('Modelo binomial de la operación', 'Presentado en la Parte 1 · Unidad 2 (con P(X = k), F(k), E(X) y V(X))'));
+            tbody.appendChild(fila('Modelo binomial de la operación', 'Presentado en el Primer Cuatrimestre (con P(X = k), F(k), E(X) y V(X))'));
         }
         tabla.appendChild(tbody);
         container.appendChild(tabla);

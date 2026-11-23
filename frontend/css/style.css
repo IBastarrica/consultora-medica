@@ -376,14 +376,6 @@ body {
     background: linear-gradient(135deg, #047857 0%, #10b981 100%);
 }
 
-.cm-section.u1 {
-    background: linear-gradient(135deg, #1e40af 0%, #60a5fa 100%);
-}
-
-.cm-section.u2 {
-    background: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%);
-}
-
 .cm-section h2 {
     margin: 0;
     font-size: 1.15rem;
