@@ -702,6 +702,7 @@ const statsRenderer = {
             data: { datasets: [{ data: [] }] },
             options: {
                 responsive: true,
+                plugins: { legend: { display: false } },
                 scales: {
                     x: {
                         type: 'linear',
