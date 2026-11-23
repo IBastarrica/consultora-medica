@@ -67,6 +67,38 @@ consultora-medica/
 - Predicción de duración de turno por edad del paciente usando el modelo del doctor elegido.
 - Gráficos de dispersión con recta de regresión y centroide (Chart.js).
 
+## Complemento del Programa (Unidades 1, 2 y 3)
+
+El panel del analista cubre además el resto del programa de la materia:
+
+- **Frecuencias**: tablas para datos sin agrupar (`fi`, `hi`, `Fi`, `Hi`) y agrupados por
+  intervalos de clase (Regla de Sturges) con media, mediana y moda agrupadas por interpolación.
+- **Gráficos**: histograma, polígono de frecuencias, ojiva y diagrama de tallo y hoja.
+- **Forma de la distribución**: moda, coeficientes de asimetría de Pearson 1 y 2, percentiles muestrales P10–P90.
+- **Variables aleatorias**: binomial completa (`P(X=k)`, `F(k)`, `E(X)`, `V(X)`), modelo normal
+  (estandarización Z, cuantiles) y simulación de la Ley de los Grandes Números.
+- **Muestreo e inferencia**: distribución muestral de la media (TCL por bootstrap), test t e IC 95%
+  para la media poblacional, test z e IC 95% para la proporción poblacional.
+- **Bivariada sobre datos en vivo**: tabla de contingencia (especialidad × franja de duración real),
+  asociación lineal (covarianza, Pearson, R², Spearman), regresión X sobre Y con verificación de la
+  propiedad `r² = b_yx · b_xy`, outliers por residuos, inferencia sobre la pendiente, ANOVA y
+  calibración del modelo (estimado vs real).
+
+## Organización del Panel del Analista (por Cuatrimestre)
+
+El dashboard del analista (`analyst_dashboard.html`) separa los contenidos de la materia en dos
+cuatrimestres, siguiendo el criterio de los datos utilizados:
+
+| Sección | Datos | Contenido |
+| :--- | :--- | :--- |
+| **PRIMER CUATRIMESTRE · Unidad 1** (Descriptiva Univariada) | Muestra histórica **pre-cargada** (n = 100 consultas) | Frecuencias sin agrupar y agrupadas, histograma + polígono, ojiva, tallo-hoja, moda y asimetría, medidas de posición y dispersión (con P10/P90), CV por doctor y box-plot |
+| **PRIMER CUATRIMESTRE · Unidad 2** (Probabilidades y VA) | Muestra histórica **pre-cargada** (n = 100 consultas) | Probabilidades con el modelo normal, binomial (P(X=k), F(k), E(X), V(X)), Ley de los Grandes Números, distribución muestral de la media (TCL), test t e IC 95% para la media, test z e IC 95% para la proporción |
+| **SEGUNDO CUATRIMESTRE** (Bivariada, Correlación y Regresión) | **Datos en vivo** (turnos reales atendidos) | Espera y demora, tabla de contingencia, asociación lineal (covarianza, Pearson, R², Spearman), dispersión con recta y centroide, outliers por residuos, regresión X sobre Y con `r² = b_yx·b_xy`, calibración del modelo, inferencia sobre la pendiente β, ANOVA, residuos, box-plots y outliers de Tukey reales, probabilidades de la operación y conclusiones socio-técnicas |
+
+Nota: el **Percentil 90** aparece con dos estimadores distintos y diferenciados en el panel:
+`P90 muestral` (interpolación sobre los datos ordenados, Unidad 1) y `Percentil 90 del modelo
+normal` (`μ + z₀.₉₀·σ`, Unidad 2).
+
 ## Puesta en Marcha
 
 ### Flujo A — Primera vez (equipo sin nada instalado)
@@ -147,7 +179,8 @@ git push
 | PUT | `/api/doctor/turnos/:id` | medico | Modificar estado/hora/duración/notas |
 | GET | `/api/analyst/descriptiva` | analista | Descriptiva y CV por doctor |
 | GET | `/api/analyst/regresion` | analista | Regresión, r, R², outliers |
-| GET | `/api/analyst/turnos/analisis` | analista | Espera, demora, box-plot y probabilidades (en vivo) |
+| GET | `/api/analyst/unidad1` | analista | Unidades 1 y 2 (muestra pre-cargada): frecuencias, agrupación, tallo-hoja, moda/asimetría, binomial, LGN, distribución muestral e inferencia (media y proporción) |
+| GET | `/api/analyst/turnos/analisis` | analista | Bivariada y operación en vivo: espera, demora, contingencia, asociación, regresión (Y/X e inversa), calibración, inferencia, ANOVA, box-plot y probabilidades |
 | GET | `/api/admin/users` | admin | Listar usuarios (incluye estado activo/inactivo) |
 | PUT | `/api/admin/users/:id/role` | admin | Cambiar rol |
 | PUT | `/api/admin/users/:id/desactivar` | admin | Desactivar usuario (soft delete, conserva historial) |
@@ -165,6 +198,9 @@ git push
 | **Análisis de variabilidad** (representatividad de las medidas resumen) | CV con umbrales 15%/30%, mediana e IQR por doctor, y conclusiones automáticas que justifican cuándo la media es representativa |
 | **Soporte informático** (herramientas digitales) | Motor estadístico propio en JavaScript (fórmulas implementadas sin cajas negras), gráficos Chart.js y exportación a Excel real de 9 hojas (`exceljs`) |
 | **Interpretación socio-técnica** | Endpoint `GET /api/analyst/conclusiones` (y `GET /api/admin/stats/conclusiones`) que genera conclusiones prácticas: recomendaciones de agenda por doctor, riesgo de espera, calibración del modelo y probabilidades operativas |
+| **Unidad 1 completa** (frecuencias, agrupación, gráficos, forma) | Endpoint `GET /api/analyst/unidad1`: tablas de frecuencias (sin agrupar y agrupadas por Sturges), histograma, polígono, ojiva, tallo-hoja, moda, asimetría de Pearson y percentiles muestrales |
+| **Unidad 2 completa** (VA, LGN, muestreo e inferencia) | Endpoint `GET /api/analyst/unidad1`: binomial con P(X=k)/F(k)/E(X)/V(X), modelo normal con estandarización Z, simulación del LGN, distribución muestral de la media (TCL) y tests t/z con IC 95% para media y proporción |
+| **Bivariada completa sobre datos en vivo** (contingencia y recta inversa) | Endpoint `GET /api/analyst/turnos/analisis`: tabla de contingencia con frecuencias conjuntas y marginales, regresión X sobre Y con verificación de `r² = b_yx · b_xy`, asociación lineal, ANOVA y calibración del modelo sobre turnos reales |
 
 ## Próximos pasos sugeridos
 

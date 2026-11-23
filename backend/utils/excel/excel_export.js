@@ -53,9 +53,11 @@ async function generarReporteExcel({ descriptiva, regresion, turnos, conclusione
     const g = descriptiva.general || {};
     [
         ['Mínimo (min)', mp.min],
+        ['Percentil 10 (min)', mp.p10],
         ['Primer cuartil Q1 (min)', mp.q1],
         ['Mediana Q2 (min)', mp.mediana],
         ['Tercer cuartil Q3 (min)', mp.q3],
+        ['Percentil 90 muestral (min)', mp.p90],
         ['Máximo (min)', mp.max],
         ['Rango intercuartílico IQR (min)', mp.iqr],
         ['Media global (min)', g.media],

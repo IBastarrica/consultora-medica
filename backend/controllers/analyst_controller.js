@@ -74,6 +74,11 @@ class AnalystController {
             const general = stats.estadisticasUnivariadas(todosLosTiempos);
             const interpGeneral = general ? stats.clasificarHomogeneidad(general.cv) : null;
             const posicionGlobal = stats.cuartiles(todosLosTiempos);
+            const medidasPosicion = {
+                ...posicionGlobal,
+                p10: stats.percentilMuestral(todosLosTiempos, 0.10),
+                p90: stats.percentilMuestral(todosLosTiempos, 0.90)
+            };
 
             const ordenados = doctores.filter(d => d.n >= 2).sort((a, b) => a.cv - b.cv);
 
@@ -95,7 +100,7 @@ class AnalystController {
                 general: general || { n: todosLosTiempos.length, media: 0, varianza: 0, desviacion: 0, cv: 0 },
                 diagnostico_general: interpGeneral ? interpGeneral.diagnostico : 'N/D',
                 nivel_riesgo_general: interpGeneral ? interpGeneral.nivelRiesgo : 'N/D',
-                medidas_posicion: posicionGlobal,
+                medidas_posicion: medidasPosicion,
                 doctores,
                 doc_mas_homogeneo: ordenados[0] || null,
                 doc_mas_disperso: ordenados[ordenados.length - 1] || null,
@@ -295,6 +300,32 @@ class AnalystController {
             const modeloCalibracion = stats.modeloBivariado(estimados, reals, registros);
             const interpCalibracion = stats.interpretarCorrelacion(modeloCalibracion.r);
 
+            // Contingencia sobre tiempos reales: especialidad × franja de 5 min
+            let contingencia = null;
+            if (todosReales.length > 0) {
+                const minR = Math.floor(Math.min(...todosReales) / 5) * 5;
+                const maxR = Math.ceil(Math.max(...todosReales) / 5) * 5;
+                const franjas = [];
+                for (let li = minR; li < maxR; li += 5) franjas.push({ li, ls: li + 5 });
+                const etiquetaFranja = (t) => {
+                    for (const f of franjas) {
+                        if (t >= f.li && t < f.ls) return `[${f.li} ; ${f.ls})`;
+                    }
+                    return franjas.length > 0 ? `[${franjas[franjas.length - 1].ls} ; ∞)` : `[${minR} ; ∞)`;
+                };
+                contingencia = stats.tablaContingencia(
+                    registros.map(r => r.especialidad),
+                    registros.map(r => etiquetaFranja(r.real)),
+                    franjas.map(f => `[${f.li} ; ${f.ls})`)
+                );
+            }
+
+            // Regresión de X sobre Y con datos reales (recta inversa)
+            const inversaReal = stats.regresionInversa(edades, reals);
+            if (inversaReal) {
+                inversaReal.puntos = registros.map(r => ({ x: r.real, y: r.edad }));
+            }
+
             // Box-plot y outliers de Tukey sobre tiempos reales
             const boxplot = [{ label: 'Global', valores: [...todosReales] }]
                 .concat(doctoresResumen.map(d => ({
@@ -361,6 +392,8 @@ class AnalystController {
                     r: modeloCalibracion.r,
                     r2: modeloCalibracion.r2
                 },
+                contingencia,
+                inversa_real: inversaReal,
                 spearman_real: stats.spearman(edades, reals),
                 spearman_calibracion: stats.spearman(estimados, reals),
                 inferencia_real: stats.inferenciaModelo(modeloEdadReal),
@@ -378,6 +411,62 @@ class AnalystController {
     getAnalisisTurnos = async (req, res, next) => {
         try {
             res.json(await this._obtenerAnalisisTurnos());
+        } catch (error) {
+            next(error);
+        }
+    };
+
+    /**
+     * @brief Complemento del programa: frecuencias (agrupadas y sin agrupar), tallo-hoja,
+     *        moda, asimetría, percentiles, contingencia, regresión inversa, binomial,
+     *        Ley de Grandes Números, distribución muestral de la media e inferencia
+     *        para la media y la proporción poblacional.
+     */
+    async _obtenerUnidad1() {
+        const consultas = await statsRepository.findConsultas();
+        const tiempos = consultas.map(c => c.tiempo_atencion_min);
+
+        // --- Unidad 1: frecuencias y forma ---
+        const frecuencias = stats.tablaFrecuencias(tiempos);
+        const agrupadas = stats.tablaFrecuenciasAgrupadas(tiempos);
+        const talloHoja = stats.talloHoja(tiempos);
+        const forma = stats.asimetria(tiempos);
+
+        // --- Unidad 2: binomial con p = proporción de consultas "largas" (T > 35, Laplace) ---
+        const largas = tiempos.filter(t => t > 35).length;
+        const pLargas = largas / tiempos.length;
+        const binomial = stats.fdaBinomial(pLargas, 10);
+
+        // --- Unidad 2: Ley de los Grandes Números (simulación determinista) ---
+        const rng = stats.crearRng(20261122);
+        const lgn = stats.simularLGN(pLargas, 2000, rng);
+
+        // --- Unidad 2: distribución muestral de la media (TCL, bootstrap) ---
+        const distMuestral = stats.distribucionMuestralMedia(tiempos, 30, 2000, rng);
+
+        // --- Unidad 2: inferencia para media y proporción ---
+        const inferenciaMedia = stats.inferenciaMedia(tiempos, 30);
+        const inferenciaProporcion = stats.inferenciaProporcion(largas, tiempos.length, 0.30);
+
+        return {
+            frecuencias,
+            agrupadas,
+            talloHoja,
+            forma,
+            binomial,
+            lgn,
+            dist_muestral: distMuestral,
+            inferencia_media: inferenciaMedia,
+            inferencia_proporcion: inferenciaProporcion
+        };
+    }
+
+    /**
+     * @brief Handler HTTP del complemento de las unidades del programa.
+     */
+    getUnidad1 = async (req, res, next) => {
+        try {
+            res.json(await this._obtenerUnidad1());
         } catch (error) {
             next(error);
         }

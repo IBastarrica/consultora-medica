@@ -22,19 +22,62 @@
     <main class="cm-container">
         <div class="cm-hero">
             <h2>Panel del Analista de Datos</h2>
-            <p>Estadística descriptiva e inferencial sobre la muestra histórica y la operación en vivo</p>
+            <p>Contenidos de la materia organizados por cuatrimestre: Unidades 1 y 2 sobre la muestra histórica pre-cargada, y Estadística Bivariada sobre los datos en vivo de los turnos reales.</p>
         </div>
         <div class="cm-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
             <span style="font-weight:600;">Reporte estadístico completo de la clínica</span>
             <button id="btnExportar" class="cm-tab active">Exportar Excel (.xlsx)</button>
         </div>
 
+        <!-- ============================================================
+             PRIMER CUATRIMESTRE · Unidades 1 y 2 (datos pre-cargados)
+        ============================================================ -->
         <div class="cm-section parte1">
-            <h2>PARTE 1 · Análisis sobre la Muestra Histórica (n = 100 consultas)</h2>
-            <p>Datos fijos de la muestra del integrador: validación del modelo de regresión, correlación de Pearson, ANOVA, inferencia y outliers.</p>
+            <h2>PRIMER CUATRIMESTRE · Unidades 1 y 2 — Muestra histórica (datos pre-cargados)</h2>
+            <p>Unidad 1 (Estadística Descriptiva Univariada) y Unidad 2 (Probabilidades y Variables Aleatorias) aplicadas a la muestra histórica de n = 100 consultas.</p>
         </div>
 
         <div class="cm-grid" id="kpis"></div>
+
+        <div class="cm-section u1">
+            <h2>Unidad 1 · Estadística Descriptiva Univariada</h2>
+            <p>Organización de datos, tablas de frecuencias, gráficos, medidas de tendencia central, posición, dispersión y forma de la distribución.</p>
+        </div>
+
+        <div class="cm-card">
+            <h2>Tabla de Frecuencias — Datos sin Agrupar (Tiempo de Atención)</h2>
+            <div id="tablaFrecuencias"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Tabla de Frecuencias Agrupadas por Intervalos de Clase (Regla de Sturges)</h2>
+            <div id="tablaFrecuenciasAgrupadas"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Histograma y Polígono de Frecuencias</h2>
+            <canvas id="chartHistograma" style="max-height:320px;"></canvas>
+        </div>
+
+        <div class="cm-card">
+            <h2>Ojiva de Frecuencias Acumuladas</h2>
+            <canvas id="chartOjiva" style="max-height:320px;"></canvas>
+        </div>
+
+        <div class="cm-card">
+            <h2>Diagrama de Tallo y Hoja</h2>
+            <div id="tablaTalloHoja"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Forma de la Distribución: Moda y Asimetría</h2>
+            <div id="tablaModaAsimetria"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Medidas de Posición y Dispersión (muestra n = 100)</h2>
+            <div id="tablaMedidasPosicion"></div>
+        </div>
 
         <div class="cm-card">
             <h2>Análisis Descriptivo por Doctor (Coeficiente de Variación)</h2>
@@ -42,58 +85,103 @@
         </div>
 
         <div class="cm-card">
-            <h2>Regresión: Edad vs Tiempo de Atención</h2>
-            <canvas id="chartEdad" style="max-height:340px;"></canvas>
-        </div>
-
-        <div class="cm-card">
-            <h2>Regresión: Experiencia vs Tiempo de Atención</h2>
-            <canvas id="chartExp" style="max-height:340px;"></canvas>
-        </div>
-
-        <div class="cm-card">
-            <h2>Casos Atípicos Detectados (|e| > 2·se)</h2>
-            <div id="tablaOutliers"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Medidas de Posición y Dispersión (muestra n=100)</h2>
-            <div id="tablaMedidasPosicion"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Diagrama de Caja (Box-plot) — Muestra n=100 por Doctor</h2>
+            <h2>Diagrama de Caja (Box-plot) — Muestra n = 100 por Doctor</h2>
             <canvas id="boxplotMuestra" style="max-height:320px;"></canvas>
         </div>
 
-        <div class="cm-card">
-            <h2>Inferencia Estadística: Test de Hipótesis e Intervalos de Confianza (Edad vs Tiempo)</h2>
-            <div id="tablaInferencia"></div>
+        <div class="cm-section u2">
+            <h2>Unidad 2 · Probabilidades y Variables Aleatorias</h2>
+            <p>Modelo normal, distribución binomial, Ley de los Grandes Números, distribución muestral de la media (TCL) e inferencia para media y proporción.</p>
         </div>
 
         <div class="cm-card">
-            <h2>Tabla ANOVA de la Regresión (Edad vs Tiempo)</h2>
-            <div id="tablaAnova"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Análisis de Probabilidades (muestra n=100, modelo normal)</h2>
+            <h2>Probabilidades con el Modelo Normal (muestra n = 100)</h2>
             <div id="tablaProbabilidades"></div>
         </div>
 
         <div class="cm-card">
-            <h2>Gráfico de Residuos (Edad vs Tiempo)</h2>
-            <canvas id="chartResiduos" style="max-height:300px;"></canvas>
+            <h2>Variable Aleatoria Binomial: P(X = k), F(k), E(X) y V(X)</h2>
+            <div id="tablaBinomial"></div>
         </div>
 
+        <div class="cm-card">
+            <h2>Ley de los Grandes Números (simulación de 2000 ensayos)</h2>
+            <canvas id="chartLGN" style="max-height:300px;"></canvas>
+        </div>
+
+        <div class="cm-card">
+            <h2>Distribución Muestral de la Media (TCL — 2000 muestras de n = 30)</h2>
+            <div id="tablaDistMuestral"></div>
+            <canvas id="chartDistMuestral" style="max-height:300px;"></canvas>
+        </div>
+
+        <div class="cm-card">
+            <h2>Inferencia para la Media Poblacional (Test t e IC 95%)</h2>
+            <div id="tablaInferenciaMedia"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Inferencia para la Proporción Poblacional (Test z e IC 95%)</h2>
+            <div id="tablaInferenciaProporcion"></div>
+        </div>
+
+        <!-- ============================================================
+             SEGUNDO CUATRIMESTRE · Bivariada (datos en vivo)
+        ============================================================ -->
         <div class="cm-section parte2">
-            <h2>PARTE 2 · Análisis sobre la Operación en Vivo (turnos reales)</h2>
-            <p>Datos dinámicos que se actualizan cuando los médicos atienden turnos y cargan el tiempo real: espera entre pacientes, demora vs estimado y desempeño por doctor.</p>
+            <h2>SEGUNDO CUATRIMESTRE · Estadística Bivariada, Correlación y Regresión — Datos en vivo</h2>
+            <p>Los temas de la segunda mitad de la materia aplicados a los turnos reales: tablas de contingencia, asociación lineal, rectas de regresión, predicción, outliers, inferencia sobre la pendiente y ANOVA sobre la operación en vivo de la clínica.</p>
         </div>
 
         <div class="cm-card">
             <h2>Análisis de Turnos Reales: Tiempos de Espera y Demora</h2>
             <div class="cm-grid" id="kpisTurnos"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Tabla de Contingencia: Especialidad × Franja de Duración Real (fij y marginales)</h2>
+            <div id="tablaContingencia"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Asociación Lineal: Covarianza, Pearson, R² y Spearman (Edad vs Tiempo Real)</h2>
+            <div id="tablaAsociacion"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Diagrama de Dispersión: Edad vs Tiempo Real (datos en vivo)</h2>
+            <canvas id="chartDispersionReal" style="max-height:340px;"></canvas>
+        </div>
+
+        <div class="cm-card">
+            <h2>Casos Atípicos Detectados en Vivo (|e| &gt; 2·se)</h2>
+            <div id="tablaOutliersResiduos"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Regresión de X sobre Y con Datos Reales (recta inversa) y r² = b_yx · b_xy</h2>
+            <div id="tablaRegresionInversa"></div>
+            <canvas id="chartRegresionInversa" style="max-height:300px;"></canvas>
+        </div>
+
+        <div class="cm-card">
+            <h2>Predicción y Calibración del Modelo (Estimado vs Real)</h2>
+            <div id="tablaCalibracion"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Inferencia sobre la Pendiente β (Edad vs Tiempo Real)</h2>
+            <div id="tablaInferenciaReal"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Tabla ANOVA de la Regresión (Edad vs Tiempo Real)</h2>
+            <div id="tablaAnovaReal"></div>
+        </div>
+
+        <div class="cm-card">
+            <h2>Gráfico de Residuos del Modelo Real</h2>
+            <canvas id="chartResiduosReales" style="max-height:300px;"></canvas>
         </div>
 
         <div class="cm-card">
@@ -117,18 +205,8 @@
         </div>
 
         <div class="cm-card">
-            <h2>Probabilidades de la Operación (espera, demora y binomial)</h2>
+            <h2>Probabilidades de la Operación (espera y demora, modelo normal)</h2>
             <div id="tablaProbabilidadesReales"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Inferencia sobre Turnos Reales (Edad vs Tiempo Real)</h2>
-            <div id="tablaInferenciaReal"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Gráfico de Residuos del Modelo Real</h2>
-            <canvas id="chartResiduosReales" style="max-height:300px;"></canvas>
         </div>
 
         <div class="cm-card">

@@ -14,6 +14,7 @@ router.use(verifyToken, requireRole('analista'));
 
 router.get('/descriptiva', analystController.getDescriptiva);
 router.get('/regresion', analystController.getRegresion);
+router.get('/unidad1', analystController.getUnidad1);
 router.get('/turnos/analisis', analystController.getAnalisisTurnos);
 router.get('/conclusiones', analystController.getConclusiones);
 router.get('/exportar', analystController.exportarExcel);

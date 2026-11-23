@@ -7,17 +7,18 @@
 const analystFrontController = {
     async load() {
         try {
-            const [descriptiva, regresion, analisisTurnos, conclusiones] = await Promise.all([
+            const [descriptiva, regresion, unidad1, analisisTurnos, conclusiones] = await Promise.all([
                 apiService.request('/analyst/descriptiva'),
                 apiService.request('/analyst/regresion'),
+                apiService.request('/analyst/unidad1'),
                 apiService.request('/analyst/turnos/analisis'),
                 apiService.request('/analyst/conclusiones')
             ]);
 
             statsRenderer.renderDescriptiva(descriptiva, regresion);
-            statsRenderer.renderRegresion(regresion);
             statsRenderer.renderBoxplot('boxplotMuestra', descriptiva.boxplot, 'Tiempo de atención (min)');
             statsRenderer.renderProbabilidades(descriptiva, 'tablaProbabilidades', regresion);
+            statsRenderer.renderUnidad1(unidad1);
             statsRenderer.renderTurnosAnalisis(analisisTurnos);
             statsRenderer.renderBoxplot('boxplotReales', analisisTurnos.boxplot, 'Tiempo real (min)');
             statsRenderer.renderOutliersIQR(descriptiva, analisisTurnos, 'tablaOutliersIQR');
