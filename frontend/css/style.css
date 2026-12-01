@@ -389,6 +389,67 @@ body {
     color: #fff;
 }
 
+/* ===== PRIMER CUATRIMESTRE: pasos numerados, subtítulos de tarjetas, matriz de datos y conclusión ===== */
+
+.cm-subsection {
+    margin: 26px 0 12px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: #e0e7ff;
+    border-left: 6px solid #1e3a8a;
+    color: #1e3a8a;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.cm-subsection .cm-subsection-q {
+    display: block;
+    margin-top: 2px;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: #475569;
+    letter-spacing: normal;
+}
+
+.cm-card-sub {
+    margin: 2px 0 12px;
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.45;
+}
+
+.cm-datos {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cm-datos td {
+    padding: 6px;
+    text-align: center;
+    font-size: 0.85rem;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.cm-conclusion {
+    border: 2px solid #10b981;
+    background: #ecfdf5;
+}
+
+.cm-conclusion h2 {
+    color: #047857;
+}
+
+.cm-conclusion ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+    line-height: 1.6;
+}
+
+.cm-conclusion li {
+    margin-bottom: 6px;
+}
+
 .cm-tabs {
     display: flex;
     gap: 8px;

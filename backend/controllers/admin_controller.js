@@ -171,6 +171,10 @@ class AdminController {
         return analystController.getRegresion(req, res, next);
     }
 
+    getUnidad1(req, res, next) {
+        return analystController.getUnidad1(req, res, next);
+    }
+
     getAnalisisTurnos(req, res, next) {
         return analystController.getAnalisisTurnos(req, res, next);
     }

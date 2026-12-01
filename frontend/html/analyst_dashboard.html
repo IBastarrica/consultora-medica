@@ -22,7 +22,6 @@
     <main class="cm-container">
         <div class="cm-hero">
             <h2>Panel del Analista de Datos</h2>
-            <p>Contenidos de la materia organizados por cuatrimestre: primer cuatrimestre (descriptiva, probabilidades e inferencia) sobre la muestra histórica pre-cargada, y segundo cuatrimestre (bivariada, correlación y regresión) sobre los datos en vivo de los turnos reales.</p>
         </div>
         <div class="cm-card" style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
             <span style="font-weight:600;">Reporte estadístico completo de la clínica</span>
@@ -30,14 +29,37 @@
         </div>
 
         <!-- ============================================================
-             PRIMER CUATRIMESTRE (datos pre-cargados)
+             PRIMER CUATRIMESTRE · Unidad 1: Estadística Descriptiva
         ============================================================ -->
         <div class="cm-section parte1">
-            <h2>PRIMER CUATRIMESTRE — Muestra histórica (datos pre-cargados)</h2>
-            <p>Estadística descriptiva, probabilidades y variables aleatorias aplicadas a la muestra histórica de n = 100 consultas.</p>
+            <h2>PRIMER CUATRIMESTRE — Estadística Descriptiva (muestra n = 100)</h2>
         </div>
 
-        <div class="cm-grid" id="kpis"></div>
+        <!-- Datos crudos de la muestra -->
+        <div class="cm-card">
+            <h2>📦 Los datos que analizamos</h2>
+            <div id="tablaDatos"></div>
+        </div>
+
+        <!-- Tipos de variables (temario) -->
+        <div class="cm-card">
+            <h2>🏷️ Tipos de Variables (población, muestra y variable)</h2>
+            <ul>
+                <li><strong>Población:</strong> todos los turnos que atiende la clínica (pasados, presentes y futuros).
+                No se conoce entera.</li>
+                <li><strong>Muestra:</strong> las <strong>n = 100 consultas</strong> históricas cargadas en el sistema.
+                Es la parte de la población que sí se observa.</li>
+                <li><strong>Variable:</strong> la característica que se mide en cada consulta. Acá es el
+                <strong>tiempo de atención (en minutos)</strong>.</li>
+                <li><strong>Tipo de variable:</strong> <strong>cuantitativa continua</strong>, porque se expresa con números,
+                admite operaciones aritméticas y puede tomar cualquier valor dentro de un rango (15,5 min, 22,75 min, etc.).
+                Se distingue de las <em>cualitativas</em> (por ejemplo la especialidad del médico) y de las
+                <em>cuantitativas discretas</em> (que solo toman valores aislados, como la cantidad de consultas).</li>
+            </ul>
+        </div>
+
+        <!-- ================= PASO 1 · ORDENAR LOS DATOS ================= -->
+        <div class="cm-subsection">PASO 1 · ORDENAR LOS DATOS</div>
 
         <div class="cm-card">
             <h2>Tabla de Frecuencias — Datos sin Agrupar (Tiempo de Atención)</h2>
@@ -50,24 +72,36 @@
         </div>
 
         <div class="cm-card">
+            <h2>Diagrama de Tallo y Hoja</h2>
+            <div id="tablaTalloHoja"></div>
+        </div>
+
+        <!-- ================= PASO 2 · VISUALIZAR Y DESCRIBIR LA FORMA ================= -->
+        <div class="cm-subsection">PASO 2 · VISUALIZAR Y DESCRIBIR LA FORMA
+            <span class="cm-subsection-q">¿Qué forma tiene la distribución de los tiempos?</span>
+        </div>
+
+        <div class="cm-card">
             <h2>Histograma y Polígono de Frecuencias</h2>
             <canvas id="chartHistograma" style="max-height:320px;"></canvas>
         </div>
 
         <div class="cm-card">
-            <h2>Ojiva de Frecuencias Acumuladas</h2>
+            <h2>Ojiva de Frecuencias Acumuladas (con ubicación de cuartiles y percentiles)</h2>
             <canvas id="chartOjiva" style="max-height:320px;"></canvas>
-        </div>
-
-        <div class="cm-card">
-            <h2>Diagrama de Tallo y Hoja</h2>
-            <div id="tablaTalloHoja"></div>
         </div>
 
         <div class="cm-card">
             <h2>Forma de la Distribución: Moda y Asimetría</h2>
             <div id="tablaModaAsimetria"></div>
         </div>
+
+        <!-- ================= PASO 3 · RESUMIR Y COMPARAR ================= -->
+        <div class="cm-subsection">PASO 3 · RESUMIR Y COMPARAR
+            <span class="cm-subsection-q">¿Cuál es el tiempo típico, cuánto varía y cómo se compara entre doctores?</span>
+        </div>
+
+        <div class="cm-grid" id="kpis"></div>
 
         <div class="cm-card">
             <h2>Medidas de Posición y Dispersión (muestra n = 100)</h2>
@@ -81,38 +115,33 @@
 
         <div class="cm-card">
             <h2>Diagrama de Caja (Box-plot) — Muestra n = 100 por Doctor</h2>
-            <canvas id="boxplotMuestra" style="max-height:320px;"></canvas>
+            <canvas id="boxplotMuestra" style="max-height:520px;"></canvas>
         </div>
 
-        <div class="cm-card">
-            <h2>Probabilidades con el Modelo Normal (muestra n = 100)</h2>
-            <div id="tablaProbabilidades"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Variable Aleatoria Binomial: P(X = k), F(k), E(X) y V(X)</h2>
-            <div id="tablaBinomial"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Ley de los Grandes Números (simulación de 2000 ensayos)</h2>
-            <canvas id="chartLGN" style="max-height:300px;"></canvas>
-        </div>
-
-        <div class="cm-card">
-            <h2>Distribución Muestral de la Media (TCL — 2000 muestras de n = 30)</h2>
-            <div id="tablaDistMuestral"></div>
-            <canvas id="chartDistMuestral" style="max-height:300px;"></canvas>
-        </div>
-
-        <div class="cm-card">
-            <h2>Inferencia para la Media Poblacional (Test t e IC 95%)</h2>
-            <div id="tablaInferenciaMedia"></div>
-        </div>
-
-        <div class="cm-card">
-            <h2>Inferencia para la Proporción Poblacional (Test z e IC 95%)</h2>
-            <div id="tablaInferenciaProporcion"></div>
+        <!-- ================= CIERRE DEL PRIMER CUATRIMESTRE ================= -->
+        <div class="cm-card cm-conclusion">
+            <h2>✅ Conclusión del Primer Cuatrimestre</h2>
+            <p>Todo este análisis existe para responder una decisión concreta de la clínica: cómo armar la agenda de los médicos.</p>
+            <ul>
+                <li><strong>Primero, se arregla el tiempo asignado por consulta.</strong> La consulta típica dura entre
+                22 y 25 minutos, con mediana de 22,75 y media de 25,11. Si la clínica planificaba 30 minutos fijos por
+                paciente, estaba perdiendo tiempo: agendar 25 minutos permite atender más pacientes por día.</li>
+                <li><strong>Segundo, se arregla el problema de las consultas largas.</strong> Casi 1 de cada 5 consultas
+                supera los 35 minutos y el 10% supera los 39,05, que es el percentil 90. Como no siempre se puede
+                anticipar cuáles serán largas, se deja un hueco sin asignar al final de cada bloque: la consulta larga
+                se desborda hacia el hueco vacío en lugar de empujar al paciente que sigue. Los pacientes que se prevén
+                largos se ubican directamente al final del bloque.</li>
+                <li><strong>Tercero, se mejora la comparación entre médicos.</strong> El CV por doctor muestra quién
+                atiende con tiempos parejos y quién con tiempos irregulares. Con eso se puede reordenar la agenda,
+                darle más margen al médico irregular o detectar necesidades de capacitación, todo con evidencia en
+                lugar de impresiones.</li>
+                <li><strong>Cuarto, se detecta el caso atípico de 52 minutos.</strong> Ese punto suelto del gráfico de
+                caja obliga a revisar si fue un error de registro o una consulta realmente compleja. Si es real, la
+                clínica aprende a reservar tiempo extra para ese tipo de casos; si fue un error, se corrige el dato.</li>
+                <li><strong>Quinto, se aprende a decidir con la medida correcta.</strong> El CV de 35,19% dice que la
+                media engaña, porque la cola larga la estira. De ahora en más, las decisiones de agenda se toman
+                mirando la mediana y el rango intercuartílico, que describen mejor al paciente típico.</li>
+            </ul>
         </div>
 
         <!-- ============================================================
@@ -202,6 +231,24 @@
         <div class="cm-card">
             <h2>Detalle de Turnos Atendidos</h2>
             <div id="tablaRegistrosTurnos"></div>
+        </div>
+
+        <!-- ================= CIERRE DEL SEGUNDO CUATRIMESTRE ================= -->
+        <div class="cm-card cm-conclusion">
+            <h2>✅ Conclusión del Segundo Cuatrimestre</h2>
+            <ul>
+                <li><strong>La edad del paciente y la duración de la consulta van de la mano.</strong> A mayor edad, la
+                consulta dura más: es una relación directa y muy fuerte, la más fuerte de todo el proyecto.</li>
+                <li><strong>La edad explica el 90% de la variación del tiempo de atención.</strong> Casi todas las
+                diferencias de duración entre una consulta y otra se explican por la edad del paciente; el resto son
+                otros factores como la especialidad, la complejidad del caso o el azar.</li>
+                <li><strong>El sistema predice bien, y no es casualidad.</strong> Cuando un paciente reserva, el sistema
+                estima cuánto va a durar su turno, y el tiempo real coincide casi perfectamente con lo estimado. Los
+                contrastes confirmaron que la relación entre edad y duración es real.</li>
+                <li><strong>El problema de la clínica no es la demora, es la espera.</strong> El tiempo real apenas se
+                pasa 1,1 minutos del estimado, pero entre un turno y otro los pacientes esperan 18,4 minutos en
+                promedio. El cuello de botella está entre turno y turno, no dentro de la consulta.</li>
+            </ul>
         </div>
     </main>
 

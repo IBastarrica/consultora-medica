@@ -31,6 +31,7 @@ router.get('/turnos', adminController.getAllTurnos);
 // Análisis de datos (misma lógica del Analista)
 router.get('/stats/descriptiva', adminController.getDescriptiva);
 router.get('/stats/regresion', adminController.getRegresion);
+router.get('/stats/unidad1', adminController.getUnidad1);
 router.get('/stats/turnos-analisis', adminController.getAnalisisTurnos);
 router.get('/stats/conclusiones', adminController.getConclusiones);
 router.get('/stats/exportar', adminController.exportarExcel);

@@ -521,17 +521,42 @@ function tablaPercentiles(valores) {
 /**
  * @brief Asimetría de la distribución: coeficientes de Pearson.
  *        1er coeficiente (media − moda)/s y 2do coeficiente 3·(media − mediana)/s.
+ * @details El Pearson 1 requiere moda única. Si la muestra es multimodal, se usa la
+ *          moda agrupada por interpolación (intervalo modal de la tabla de Sturges),
+ *          que siempre es un valor único.
  */
 function asimetria(valores) {
     const st = estadisticasUnivariadas(valores);
     if (!st) return null;
     const pos = cuartiles(valores);
     const m = moda(valores);
-    const interpretar = (c) => c === null ? 'N/D' :
+    const interpretar1 = (c) => c === null ? 'N/D' :
+        c < -0.2 ? 'ASIMETRÍA NEGATIVA (cola a la izquierda, media < moda)' :
+            c > 0.2 ? 'ASIMETRÍA POSITIVA (cola a la derecha, media > moda)' :
+                'DISTRIBUCIÓN APROXIMADAMENTE SIMÉTRICA';
+    const interpretar2 = (c) => c === null ? 'N/D' :
         c < -0.2 ? 'ASIMETRÍA NEGATIVA (cola a la izquierda, media < mediana)' :
             c > 0.2 ? 'ASIMETRÍA POSITIVA (cola a la derecha, media > mediana)' :
                 'DISTRIBUCIÓN APROXIMADAMENTE SIMÉTRICA';
-    const coef1 = m.unica && st.desviacion !== 0 ? (st.media - m.valores[0]) / st.desviacion : null;
+
+    // Pearson 1 (x̄ − Mo)/s: moda única si existe; si no, moda agrupada por interpolación.
+    let coef1 = null;
+    let modaPearson1 = null;
+    let metodoPearson1 = null;
+    if (st.desviacion !== 0) {
+        if (m.unica) {
+            coef1 = (st.media - m.valores[0]) / st.desviacion;
+            modaPearson1 = m.valores[0];
+            metodoPearson1 = 'moda única (datos sin agrupar)';
+        } else {
+            const agrupadas = tablaFrecuenciasAgrupadas(valores);
+            if (agrupadas) {
+                coef1 = (st.media - agrupadas.moda_agrupada) / st.desviacion;
+                modaPearson1 = agrupadas.moda_agrupada;
+                metodoPearson1 = 'moda agrupada por interpolación (intervalo modal de Sturges)';
+            }
+        }
+    }
     const coef2 = st.desviacion !== 0 ? (3 * (st.media - pos.mediana)) / st.desviacion : null;
     return {
         media: st.media,
@@ -541,8 +566,10 @@ function asimetria(valores) {
         moda_unica: m.unica,
         coef_pearson_1: coef1,
         coef_pearson_2: coef2,
-        interpretacion_1: interpretar(coef1),
-        interpretacion_2: interpretar(coef2)
+        moda_pearson_1: modaPearson1,
+        metodo_pearson_1: metodoPearson1,
+        interpretacion_1: interpretar1(coef1),
+        interpretacion_2: interpretar2(coef2)
     };
 }
 

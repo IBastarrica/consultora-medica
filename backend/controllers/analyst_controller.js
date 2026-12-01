@@ -449,6 +449,8 @@ class AnalystController {
         const inferenciaProporcion = stats.inferenciaProporcion(largas, tiempos.length, 0.30);
 
         return {
+            // Muestra completa (n = 100) para visualizar los datos crudos en el panel
+            datos: tiempos,
             frecuencias,
             agrupadas,
             talloHoja,

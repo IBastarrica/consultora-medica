@@ -53,37 +53,260 @@
                 <button id="btnExportarAdmin" class="cm-tab active">Exportar Excel (.xlsx)</button>
             </div>
 
-            <div class="cm-section parte1">
-                <h2>PARTE 1 · Análisis sobre la Muestra Histórica (n = 100 consultas)</h2>
-                <p>Datos fijos de la muestra del integrador: validación del modelo de regresión, correlación de Pearson, ANOVA, inferencia y outliers.</p>
+            <!-- ============================================================
+                 PRIMER CUATRIMESTRE · Unidad 1: Estadística Descriptiva
+            ============================================================ -->
+            <div class="cm-section parte1" style="margin-top:16px;">
+                <h2>PRIMER CUATRIMESTRE — Unidad 1: Estadística Descriptiva (muestra n = 100)</h2>
+                <p>Recorrido según el temario: <strong>1 · Ordenar los datos</strong> → <strong>2 · Visualizar la forma</strong> →
+                <strong>3 · Resumir y comparar</strong> → <strong>Conclusión</strong>. Todo el análisis de esta sección usa
+                únicamente temas de la Unidad 1: organización de datos, gráficos, medidas de posición y medidas de variabilidad.</p>
             </div>
+
+            <div class="cm-card">
+                <h2>📦 Los datos que analizamos</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Qué observaciones componen la muestra?"</em> — Cada valor es el
+                <strong>tiempo de atención en minutos</strong> de una de las <strong>n = 100 consultas</strong> históricas
+                pre-cargadas en el sistema. Este es el punto de partida de todo el análisis.</p>
+                <div id="tablaDatos"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>🏷️ Tipos de Variables (población, muestra y variable)</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Qué clase de dato estoy midiendo?"</em> — Conceptos del inicio de
+                la Unidad 1.</p>
+                <ul>
+                    <li><strong>Población:</strong> todos los turnos que atiende la clínica (pasados, presentes y futuros).
+                    No se conoce entera.</li>
+                    <li><strong>Muestra:</strong> las <strong>n = 100 consultas</strong> históricas cargadas en el sistema.
+                    Es la parte de la población que sí se observa.</li>
+                    <li><strong>Variable:</strong> la característica que se mide en cada consulta. Acá es el
+                    <strong>tiempo de atención (en minutos)</strong>.</li>
+                    <li><strong>Tipo de variable:</strong> <strong>cuantitativa continua</strong>, porque se expresa con números,
+                    admite operaciones aritméticas y puede tomar cualquier valor dentro de un rango (15,5 min, 22,75 min, etc.).
+                    Se distingue de las <em>cualitativas</em> (por ejemplo la especialidad del médico) y de las
+                    <em>cuantitativas discretas</em> (que solo toman valores aislados, como la cantidad de consultas).</li>
+                </ul>
+            </div>
+
+            <div class="cm-subsection">PASO 1 · ORDENAR LOS DATOS
+                <span class="cm-subsection-q">¿Cómo se distribuyen los 100 tiempos de atención?</span>
+            </div>
+
+            <div class="cm-card">
+                <h2>Tabla de Frecuencias — Datos sin Agrupar (Tiempo de Atención)</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Cuántas veces aparece cada tiempo?"</em> — Organiza los datos
+                crudos en <strong>fi</strong> (absoluta), <strong>hi</strong> (relativa), <strong>Fi</strong> (absoluta
+                acumulada) y <strong>Hi</strong> (relativa acumulada).</p>
+                <div id="tablaFrecuencias"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Tabla de Frecuencias Agrupadas por Intervalos de Clase (Regla de Sturges)</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Cómo se agrupan los tiempos en intervalos?"</em> — Cuando hay
+                muchos valores distintos se agrupan con <strong>k = 1 + 3,322·log10(n)</strong> intervalos y se recalculan
+                la media, la mediana y la moda agrupadas por interpolación.</p>
+                <div id="tablaFrecuenciasAgrupadas"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Diagrama de Tallo y Hoja</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Qué valores exactos hay y cómo se acumulan?"</em> — Conserva cada
+                dato individual: el tallo son las decenas de minutos y la hoja las unidades.</p>
+                <div id="tablaTalloHoja"></div>
+            </div>
+
+            <div class="cm-subsection">PASO 2 · VISUALIZAR Y DESCRIBIR LA FORMA
+                <span class="cm-subsection-q">¿Qué forma tiene la distribución de los tiempos?</span>
+            </div>
+
+            <div class="cm-card">
+                <h2>Histograma y Polígono de Frecuencias</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Dónde se concentran los tiempos?"</em> — Muestra la forma de la
+                distribución: barras por intervalo y polígono uniendo las marcas de clase.</p>
+                <canvas id="chartHistograma" style="max-height:320px;"></canvas>
+            </div>
+
+            <div class="cm-card">
+                <h2>Ojiva de Frecuencias Acumuladas (con ubicación de cuartiles y percentiles)</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Qué porcentaje de consultas dura menos de X minutos?"</em> —
+                Curva de frecuencias absolutas acumuladas Fi por intervalo de clase, con la
+                <strong>ubicación de Q1, mediana, Q3, P10 y P90</strong> sobre la gráfica, como pide el temario.</p>
+                <canvas id="chartOjiva" style="max-height:320px;"></canvas>
+            </div>
+
+            <div class="cm-card">
+                <h2>Forma de la Distribución: Moda y Asimetría</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿La distribución es simétrica o sesgada?"</em> — Compara media,
+                mediana y moda y calcula los <strong>coeficientes de asimetría de Pearson 1 y 2</strong>.</p>
+                <div id="tablaModaAsimetria"></div>
+            </div>
+
+            <div class="cm-subsection">PASO 3 · RESUMIR Y COMPARAR
+                <span class="cm-subsection-q">¿Cuál es el tiempo típico, cuánto varía y cómo se compara entre doctores?</span>
+            </div>
+
             <div class="cm-grid" id="kpis"></div>
-            <div id="tablaDescriptiva" style="margin-top:16px;"></div>
-            <canvas id="chartEdad" style="max-height:340px; margin-top:16px;"></canvas>
-            <canvas id="chartExp" style="max-height:340px; margin-top:16px;"></canvas>
-            <div id="tablaOutliers" style="margin-top:16px;"></div>
-            <div id="tablaMedidasPosicion" style="margin-top:16px;"></div>
-            <canvas id="boxplotMuestra" style="max-height:320px; margin-top:16px;"></canvas>
-            <div id="tablaInferencia" style="margin-top:16px;"></div>
-            <div id="tablaAnova" style="margin-top:16px;"></div>
-            <div id="tablaProbabilidades" style="margin-top:16px;"></div>
-            <canvas id="chartResiduos" style="max-height:300px; margin-top:16px;"></canvas>
 
-            <div class="cm-section parte2">
-                <h2>PARTE 2 · Análisis sobre la Operación en Vivo (turnos reales)</h2>
-                <p>Datos dinámicos que se actualizan cuando los médicos atienden turnos y cargan el tiempo real: espera entre pacientes, demora vs estimado y desempeño por doctor.</p>
+            <div class="cm-card">
+                <h2>Medidas de Posición y Dispersión (muestra n = 100)</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Qué valor representa a la muestra y cuán dispersa es?"</em> —
+                Media, mediana, cuartiles, percentiles muestrales P10–P90, varianza y desvío estándar
+                <strong>poblacional y muestral</strong>, y <strong>Coeficiente de Variación</strong>.</p>
+                <div id="tablaMedidasPosicion"></div>
             </div>
 
-            <div class="cm-grid" id="kpisTurnos"></div>
-            <div id="tablaAnalisisTurnos" style="margin-top:16px;"></div>
-            <canvas id="chartEspera" style="max-height:340px; margin-top:16px;"></canvas>
-            <canvas id="boxplotReales" style="max-height:320px; margin-top:16px;"></canvas>
-            <div id="tablaOutliersIQR" style="margin-top:16px;"></div>
-            <div id="tablaProbabilidadesReales" style="margin-top:16px;"></div>
-            <div id="tablaInferenciaReal" style="margin-top:16px;"></div>
-            <canvas id="chartResiduosReales" style="max-height:300px; margin-top:16px;"></canvas>
-            <div id="tablaRegistrosTurnos" style="margin-top:16px;"></div>
-            <div id="listaConclusiones" style="margin-top:16px;"></div>
+            <div class="cm-card">
+                <h2>Análisis Descriptivo por Doctor (Coeficiente de Variación)</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Qué médico tiene tiempos más homogéneos?"</em> — Compara el CV de
+                cada doctor para saber dónde la media es más representativa (umbrales 15% / 30%).</p>
+                <div id="tablaDescriptiva"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Diagrama de Caja (Box-plot) — Muestra n = 100 por Doctor</h2>
+                <p class="cm-card-sub">¿Qué responde? <em>"¿Hay valores atípicos?"</em> — Resumen gráfico de los 5 números
+                (min, Q1, mediana, Q3, max) y detección de outliers con el criterio de Tukey (1,5 · IQR). Las 6 cajas son:
+                la muestra global (n = 100) y las 5 cajas de cada doctor, para compararlas lado a lado.</p>
+                <canvas id="boxplotMuestra" style="max-height:520px;"></canvas>
+            </div>
+
+            <div class="cm-card cm-conclusion">
+                <h2>✅ Conclusión del Primer Cuatrimestre</h2>
+                <p>Todo este análisis existe para responder una decisión concreta de la clínica: cómo armar la agenda de los médicos.</p>
+                <ul>
+                    <li><strong>Primero, se arregla el tiempo asignado por consulta.</strong> La consulta típica dura entre
+                    22 y 25 minutos, con mediana de 22,75 y media de 25,11. Si la clínica planificaba 30 minutos fijos por
+                    paciente, estaba perdiendo tiempo: agendar 25 minutos permite atender más pacientes por día.</li>
+                    <li><strong>Segundo, se arregla el problema de las consultas largas.</strong> Casi 1 de cada 5 consultas
+                    supera los 35 minutos y el 10% supera los 39,05, que es el percentil 90. Como no siempre se puede
+                    anticipar cuáles serán largas, se deja un hueco sin asignar al final de cada bloque: la consulta larga
+                    se desborda hacia el hueco vacío en lugar de empujar al paciente que sigue. Los pacientes que se prevén
+                    largos se ubican directamente al final del bloque.</li>
+                    <li><strong>Tercero, se mejora la comparación entre médicos.</strong> El CV por doctor muestra quién
+                    atiende con tiempos parejos y quién con tiempos irregulares. Con eso se puede reordenar la agenda,
+                    darle más margen al médico irregular o detectar necesidades de capacitación, todo con evidencia en
+                    lugar de impresiones.</li>
+                    <li><strong>Cuarto, se detecta el caso atípico de 52 minutos.</strong> Ese punto suelto del gráfico de
+                    caja obliga a revisar si fue un error de registro o una consulta realmente compleja. Si es real, la
+                    clínica aprende a reservar tiempo extra para ese tipo de casos; si fue un error, se corrige el dato.</li>
+                    <li><strong>Quinto, se aprende a decidir con la medida correcta.</strong> El CV de 35,19% dice que la
+                    media engaña, porque la cola larga la estira. De ahora en más, las decisiones de agenda se toman
+                    mirando la mediana y el rango intercuartílico, que describen mejor al paciente típico.</li>
+                </ul>
+            </div>
+
+            <!-- ============================================================
+                 SEGUNDO CUATRIMESTRE · Bivariada (datos en vivo)
+            ============================================================ -->
+            <div class="cm-section parte2">
+                <h2>SEGUNDO CUATRIMESTRE · Estadística Bivariada, Correlación y Regresión — Datos en vivo</h2>
+                <p>Los temas de la segunda mitad de la materia aplicados a los turnos reales: tablas de contingencia, asociación lineal, rectas de regresión, predicción, outliers, inferencia sobre la pendiente y ANOVA sobre la operación en vivo de la clínica.</p>
+            </div>
+
+            <div class="cm-card">
+                <h2>Análisis de Turnos Reales: Tiempos de Espera y Demora</h2>
+                <div class="cm-grid" id="kpisTurnos"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Tabla de Contingencia: Especialidad × Franja de Duración Real (fij y marginales)</h2>
+                <div id="tablaContingencia"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Asociación Lineal: Covarianza, Pearson, R² y Spearman (Edad vs Tiempo Real)</h2>
+                <div id="tablaAsociacion"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Diagrama de Dispersión: Edad vs Tiempo Real (datos en vivo)</h2>
+                <canvas id="chartDispersionReal" style="max-height:340px;"></canvas>
+            </div>
+
+            <div class="cm-card">
+                <h2>Casos Atípicos Detectados en Vivo (|e| &gt; 2·se)</h2>
+                <div id="tablaOutliersResiduos"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Regresión de X sobre Y con Datos Reales (recta inversa) y r² = b_yx · b_xy</h2>
+                <div id="tablaRegresionInversa"></div>
+                <canvas id="chartRegresionInversa" style="max-height:300px;"></canvas>
+            </div>
+
+            <div class="cm-card">
+                <h2>Predicción y Calibración del Modelo (Estimado vs Real)</h2>
+                <div id="tablaCalibracion"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Inferencia sobre la Pendiente β (Edad vs Tiempo Real)</h2>
+                <div id="tablaInferenciaReal"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Tabla ANOVA de la Regresión (Edad vs Tiempo Real)</h2>
+                <div id="tablaAnovaReal"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Gráfico de Residuos del Modelo Real</h2>
+                <canvas id="chartResiduosReales" style="max-height:300px;"></canvas>
+            </div>
+
+            <div class="cm-card">
+                <h2>Indicadores por Doctor (tiempos reales)</h2>
+                <div id="tablaAnalisisTurnos"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Espera y Demora Media por Doctor</h2>
+                <canvas id="chartEspera" style="max-height:340px;"></canvas>
+            </div>
+
+            <div class="cm-card">
+                <h2>Box-plot de Tiempos Reales por Doctor</h2>
+                <canvas id="boxplotReales" style="max-height:320px;"></canvas>
+            </div>
+
+            <div class="cm-card">
+                <h2>Valores Atípicos por Tukey (1.5 · IQR) — Tiempos Reales</h2>
+                <div id="tablaOutliersIQR"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Probabilidades de la Operación (espera y demora, modelo normal)</h2>
+                <div id="tablaProbabilidadesReales"></div>
+            </div>
+
+            <div class="cm-card">
+                <h2>Detalle de Turnos Atendidos</h2>
+                <div id="tablaRegistrosTurnos"></div>
+            </div>
+
+            <!-- ================= CIERRE DEL SEGUNDO CUATRIMESTRE ================= -->
+            <div class="cm-card cm-conclusion">
+                <h2>✅ Conclusión del Segundo Cuatrimestre</h2>
+                <ul>
+                    <li><strong>La edad del paciente y la duración de la consulta van de la mano.</strong> A mayor edad, la
+                    consulta dura más: es una relación directa y muy fuerte, la más fuerte de todo el proyecto.</li>
+                    <li><strong>La edad explica el 90% de la variación del tiempo de atención.</strong> Casi todas las
+                    diferencias de duración entre una consulta y otra se explican por la edad del paciente; el resto son
+                    otros factores como la especialidad, la complejidad del caso o el azar.</li>
+                    <li><strong>El sistema predice bien, y no es casualidad.</strong> Cuando un paciente reserva, el sistema
+                    estima cuánto va a durar su turno, y el tiempo real coincide casi perfectamente con lo estimado. Los
+                    contrastes confirmaron que la relación entre edad y duración es real.</li>
+                    <li><strong>El problema de la clínica no es la demora, es la espera.</strong> El tiempo real apenas se
+                    pasa 1,1 minutos del estimado, pero entre un turno y otro los pacientes esperan 18,4 minutos en
+                    promedio. El cuello de botella está entre turno y turno, no dentro de la consulta.</li>
+                </ul>
+            </div>
+
+            <div class="cm-card">
+                <h2>Conclusiones e Interpretación Socio-Técnica (vista admin)</h2>
+                <div id="listaConclusiones"></div>
+            </div>
         </div>
     </main>
 

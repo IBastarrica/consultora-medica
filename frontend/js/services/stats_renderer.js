@@ -17,7 +17,7 @@ const statsRenderer = {
     /**
      * @brief Dibuja KPIs y tabla descriptiva.
      */
-    renderDescriptiva(descData, regData) {
+    renderDescriptiva(descData, regData, unidad1 = null) {
         const kpis = document.getElementById('kpis');
         if (kpis) {
             UI.clear(kpis);
@@ -71,28 +71,43 @@ const statsRenderer = {
 
             const tabla = UI.el('table', 'cm-table');
             const tbody = document.createElement('tbody');
-            [
+
+            const modaInfo = (unidad1 && unidad1.forma) ? unidad1.forma : null;
+
+            const filas = [];
+
+            // Medidas de tendencia central primero: media, mediana y moda
+            filas.push(['Media (min)', Number(g.media).toFixed(2)]);
+            filas.push(['Mediana (min)', Number(mp.mediana).toFixed(2)]);
+            if (modaInfo) {
+                const modasTexto = modaInfo.modas.map(v => Number(v).toFixed(2)).join(', ');
+                filas.push(['Moda (min)', `${modasTexto} — frecuencia ${modaInfo.moda_frecuencia}`]);
+            }
+
+            // Medidas de posición
+            filas.push(
                 ['n (tamaño muestral)', mp.n],
                 ['Mínimo (min)', Number(mp.min).toFixed(2)],
                 ['Percentil 10 — P10 muestral (min)', mp.p10 !== undefined ? Number(mp.p10).toFixed(2) : '-'],
                 ['Primer cuartil Q1 (min)', Number(mp.q1).toFixed(2)],
-                ['Mediana Q2 (min)', Number(mp.mediana).toFixed(2)],
                 ['Tercer cuartil Q3 (min)', Number(mp.q3).toFixed(2)],
                 ['Percentil 90 — P90 muestral (min)', mp.p90 !== undefined ? Number(mp.p90).toFixed(2) : '-'],
                 ['Máximo (min)', Number(mp.max).toFixed(2)],
-                ['Rango intercuartílico IQR (min)', Number(mp.iqr).toFixed(2)],
-                ['Media (min)', Number(g.media).toFixed(2)],
-                ['Varianza muestral', Number(g.varianza).toFixed(2)],
-                ['Desvío estándar (min)', Number(g.desviacion).toFixed(2)],
+                ['Rango intercuartílico IQR (min)', Number(mp.iqr).toFixed(2)]
+            );
+
+            // Medidas de dispersión
+            filas.push(
+                ['Varianza muestral s²', Number(g.varianza).toFixed(2)],
+                ['Desvío estándar muestral s (min)', Number(g.desviacion).toFixed(2)],
+                ['Varianza poblacional σ²', Number(g.varianza * (g.n - 1) / g.n).toFixed(2)],
+                ['Desvío estándar poblacional σ (min)', Number(Math.sqrt(g.varianza * (g.n - 1) / g.n)).toFixed(2)],
                 ['Coeficiente de Variación', Number(g.cv).toFixed(2) + '%']
-            ].forEach(([campo, valor]) => tbody.appendChild(fila(campo, valor)));
+            );
+
+            filas.forEach(([campo, valor]) => tbody.appendChild(fila(campo, valor)));
             tabla.appendChild(tbody);
             posContainer.appendChild(tabla);
-
-            const nota = UI.el('p', null, 'Los percentiles P10 y P90 son muestrales (interpolación sobre los datos ordenados). El "Percentil 90 del modelo normal" de la tabla de Probabilidades es otro estimador: μ + z₀.₉₀·σ.');
-            nota.style.fontSize = '0.8rem';
-            nota.style.opacity = '0.75';
-            posContainer.appendChild(nota);
         }
     },
 
@@ -778,7 +793,7 @@ const statsRenderer = {
 
         if (p.binomial && p.binomial.tabla) {
             tbody.appendChild(fila('', ''));
-            tbody.appendChild(fila('Modelo binomial de la operación', 'Presentado en el Primer Cuatrimestre (con P(X = k), F(k), E(X) y V(X))'));
+            tbody.appendChild(fila('Modelo binomial de la operación', 'Tema de la unidad de Probabilidades (con P(X = k), F(k), E(X) y V(X))'));
         }
         tabla.appendChild(tbody);
         container.appendChild(tabla);
@@ -815,17 +830,37 @@ const statsRenderer = {
      *        (frecuencias, forma, contingencia, VA, LGN, muestreo e inferencia).
      */
     renderUnidad1(data) {
+        this.renderDatosMuestra(data);
         this.renderFrecuencias(data);
         this.renderFrecuenciasAgrupadas(data);
         this.renderHistograma(data);
         this.renderOjiva(data);
         this.renderTalloHoja(data);
         this.renderModaAsimetria(data);
-        this.renderBinomial(data);
-        this.renderLGN(data);
-        this.renderDistMuestral(data);
-        this.renderInferenciaMedia(data);
-        this.renderInferenciaProporcion(data);
+    },
+
+    /**
+     * @brief Tarjeta "Los datos que analizamos": matriz compacta con los n valores crudos.
+     *        Se lee de izquierda a derecha y de arriba hacia abajo (10 columnas).
+     */
+    renderDatosMuestra(data) {
+        const container = document.getElementById('tablaDatos');
+        if (!container || !Array.isArray(data.datos) || data.datos.length === 0) return;
+        UI.clear(container);
+        const valores = data.datos;
+        const cols = 10;
+        const tabla = UI.el('table', 'cm-table cm-datos');
+        const tbody = document.createElement('tbody');
+        for (let i = 0; i < valores.length; i += cols) {
+            const tr = document.createElement('tr');
+            for (let j = 0; j < cols; j++) {
+                const v = valores[i + j];
+                tr.appendChild(UI.el('td', 'cm-datos-celda', v !== undefined ? String(v) : ''));
+            }
+            tbody.appendChild(tr);
+        }
+        tabla.appendChild(tbody);
+        container.appendChild(tabla);
     },
 
     /**
@@ -882,10 +917,7 @@ const statsRenderer = {
         const tbody = document.createElement('tbody');
         [
             ['Criterio de agrupación', `Regla de Sturges: k = 1 + 3.322·log10(n) → ${a.k} intervalos de amplitud ${a.amplitud} min`],
-            ['Clase modal (mayor fi)', `[${Number(a.clase_modal.li).toFixed(1)} ; ${Number(a.clase_modal.ls).toFixed(1)}) con fi = ${a.clase_modal.fi}`],
-            ['Media agrupada (Σ mc·fi / n)', Number(a.media_agrupada).toFixed(2) + ' min'],
-            ['Mediana agrupada (interpolación)', Number(a.mediana_agrupada).toFixed(2) + ' min'],
-            ['Moda agrupada (interpolación)', Number(a.moda_agrupada).toFixed(2) + ' min']
+            ['Clase modal (mayor fi)', `[${Number(a.clase_modal.li).toFixed(1)} ; ${Number(a.clase_modal.ls).toFixed(1)}) con fi = ${a.clase_modal.fi}`]
         ].forEach(([campo, valor]) => tbody.appendChild(fila(campo, valor)));
         tabla.appendChild(tbody);
         container.appendChild(tabla);
@@ -935,34 +967,102 @@ const statsRenderer = {
     },
 
     /**
-     * @brief Ojiva: frecuencias absolutas acumuladas Fi por intervalo.
+     * @brief Ojiva: frecuencias acumuladas Fi con eje X lineal (límites superiores de clase)
+     *        y la ubicación de Q1, mediana, Q3, P10 y P90 marcada sobre la curva,
+     *        como pide el temario (ubicación de medidas en frecuencias acumuladas).
      */
     renderOjiva(data) {
         this.destroyChart('chartOjiva');
         const canvas = document.getElementById('chartOjiva');
-        if (!canvas || !data.agrupadas) return;
+        if (!canvas || !data.agrupadas || !Array.isArray(data.datos) || data.datos.length === 0) return;
         const a = data.agrupadas;
-        const labels = a.clases.map(c => `[${Number(c.li).toFixed(1)} ; ${Number(c.ls).toFixed(1)})`);
+        const valores = [...data.datos].sort((x, y) => x - y);
+        const n = valores.length;
+
+        // Percentil muestral por interpolación (misma fórmula del backend: posición q·(n−1))
+        const percentil = (q) => {
+            const pos = q * (n - 1);
+            const base = Math.floor(pos);
+            const resto = pos - base;
+            return valores[base] + (valores[base + 1] !== undefined ? (valores[base + 1] - valores[base]) * resto : 0);
+        };
+
+        // Fi interpolada para un valor v dentro de su clase: F_ant + ((v − li) / amplitud) · fi
+        const fiInterpolada = (v) => {
+            for (let i = 0; i < a.clases.length; i++) {
+                const c = a.clases[i];
+                const dentro = i === a.clases.length - 1 ? (v >= c.li && v <= c.ls) : (v >= c.li && v < c.ls);
+                if (dentro) {
+                    const fAnt = i === 0 ? 0 : a.clases[i - 1].Fi;
+                    return fAnt + ((v - c.li) / a.amplitud) * c.fi;
+                }
+            }
+            return n;
+        };
+
+        // Curva: parte en (li del primer intervalo, 0) y pasa por (ls, Fi) de cada clase
+        const xs = [a.clases[0].li, ...a.clases.map(c => c.ls)];
+        const ys = [0, ...a.clases.map(c => c.Fi)];
+
+        // Medidas de posición marcadas sobre la ojiva (en amarillo, para que resalten)
+        const medidas = [
+            { nombre: 'P10', q: 0.10 },
+            { nombre: 'Q1', q: 0.25 },
+            { nombre: 'Mediana (Q2)', q: 0.50 },
+            { nombre: 'Q3', q: 0.75 },
+            { nombre: 'P90', q: 0.90 }
+        ].map(m => {
+            const v = percentil(m.q);
+            return {
+                label: `${m.nombre} = ${Number(v).toFixed(2)} min → Fi = ${Number(fiInterpolada(v).toFixed(1))} consultas`,
+                x: Number(v.toFixed(2)),
+                y: Number(fiInterpolada(v).toFixed(2))
+            };
+        });
+
         this.charts.chartOjiva = new Chart(canvas, {
             type: 'line',
             data: {
-                labels,
                 datasets: [
                     {
-                        label: 'Frecuencia acumulada Fi',
-                        data: a.clases.map(c => c.Fi),
+                        label: 'Ojiva (Fi acumulada)',
+                        data: xs.map((x, i) => ({ x, y: ys[i] })),
                         borderColor: '#2CA02C',
                         backgroundColor: '#2CA02C',
                         borderWidth: 2,
-                        pointRadius: 5,
+                        pointRadius: 4,
                         tension: 0
+                    },
+                    {
+                        label: 'Medidas de posición sobre la ojiva',
+                        data: medidas,
+                        showLine: false,
+                        pointStyle: 'rectRot',
+                        backgroundColor: '#EAB308',
+                        borderColor: '#713F12',
+                        pointBorderWidth: 2,
+                        pointRadius: 9,
+                        pointHoverRadius: 11
                     }
                 ]
             },
             options: {
                 scales: {
-                    x: { title: { display: true, text: 'Tiempo de atención (intervalos de clase)' } },
-                    y: { title: { display: true, text: 'Fi (acumulada)' }, beginAtZero: true }
+                    x: {
+                        type: 'linear',
+                        title: { display: true, text: 'Tiempo de atención (min) — límites superiores de clase' }
+                    },
+                    y: { title: { display: true, text: 'Fi (frecuencia acumulada)' }, beginAtZero: true }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: (ctx) => {
+                                if (ctx.datasetIndex === 1) return ctx.raw.label;
+                                return `x = ${ctx.raw.x} min · Fi = ${ctx.raw.y}`;
+                            }
+                        }
+                    }
                 }
             }
         });
@@ -1009,7 +1109,7 @@ const statsRenderer = {
         const tbody = document.createElement('tbody');
         [
             ['Moda (Mo)', f.modas.map(v => Number(v).toFixed(2)).join(', ') + ' min' + (f.moda_unica ? '' : ' (multimodal)') + ` — frecuencia ${f.moda_frecuencia}`],
-            ['Coeficiente de Pearson 1: (x̄ − Mo) / s', f.coef_pearson_1 === null ? 'N/D (no hay moda única)' : Number(f.coef_pearson_1).toFixed(3)],
+            ['Coeficiente de Pearson 1: (x̄ − Mo) / s', f.coef_pearson_1 === null ? 'N/D' : Number(f.coef_pearson_1).toFixed(3)],
             ['Interpretación (Pearson 1)', f.interpretacion_1],
             ['Coeficiente de Pearson 2: 3·(x̄ − Me) / s', f.coef_pearson_2 === null ? 'N/D' : Number(f.coef_pearson_2).toFixed(3)],
             ['Interpretación (Pearson 2)', f.interpretacion_2]
@@ -1017,10 +1117,14 @@ const statsRenderer = {
         tabla.appendChild(tbody);
         container.appendChild(tabla);
 
-        const nota = UI.el('p', null, 'Los valores de x̄ y Me utilizados en los coeficientes se muestran en la tabla "Medidas de Posición y Dispersión".');
-        nota.style.fontSize = '0.8rem';
-        nota.style.opacity = '0.75';
-        container.appendChild(nota);
+        if (!f.moda_unica && f.coef_pearson_1 !== null && f.moda_pearson_1 !== null) {
+            const notaMultimodal = UI.el('p', null,
+                `La muestra es multimodal (${f.modas.map(v => Number(v).toFixed(2)).join(' y ')} min), por lo que el ` +
+                `Pearson 1 se calcula con la ${f.metodo_pearson_1 || 'moda agrupada'}: Mo = ${Number(f.moda_pearson_1).toFixed(2)} min.`);
+            notaMultimodal.style.fontSize = '0.8rem';
+            notaMultimodal.style.opacity = '0.75';
+            container.appendChild(notaMultimodal);
+        }
     },
 
     /**

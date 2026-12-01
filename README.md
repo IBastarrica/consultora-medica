@@ -69,16 +69,21 @@ consultora-medica/
 
 ## Complemento del Programa
 
-El panel del analista cubre además el resto del programa de la materia:
+El panel del analista muestra la **Unidad 1 (Estadística Descriptiva)** completa. El backend además
+calcula el resto del programa de la materia (probabilidades e inferencia), disponible en los
+endpoints aunque ya no se visualiza en el panel:
 
 - **Frecuencias**: tablas para datos sin agrupar (`fi`, `hi`, `Fi`, `Hi`) y agrupados por
   intervalos de clase (Regla de Sturges) con media, mediana y moda agrupadas por interpolación.
-- **Gráficos**: histograma, polígono de frecuencias, ojiva y diagrama de tallo y hoja.
+- **Gráficos**: histograma, polígono de frecuencias, ojiva (con cuartiles y percentiles marcados)
+  y diagrama de tallo y hoja.
 - **Forma de la distribución**: moda, coeficientes de asimetría de Pearson 1 y 2, percentiles muestrales P10–P90.
-- **Variables aleatorias**: binomial completa (`P(X=k)`, `F(k)`, `E(X)`, `V(X)`), modelo normal
-  (estandarización Z, cuantiles) y simulación de la Ley de los Grandes Números.
-- **Muestreo e inferencia**: distribución muestral de la media (TCL por bootstrap), test t e IC 95%
-  para la media poblacional, test z e IC 95% para la proporción poblacional.
+- **Variables aleatorias** (solo en `GET /api/analyst/unidad1`, fuera del panel): binomial completa
+  (`P(X=k)`, `F(k)`, `E(X)`, `V(X)`), modelo normal (estandarización Z, cuantiles) y simulación de la
+  Ley de los Grandes Números.
+- **Muestreo e inferencia** (solo en `GET /api/analyst/unidad1`, fuera del panel): distribución
+  muestral de la media (TCL por bootstrap), test t e IC 95% para la media poblacional, test z e IC 95%
+  para la proporción poblacional.
 - **Bivariada sobre datos en vivo**: tabla de contingencia (especialidad × franja de duración real),
   asociación lineal (covarianza, Pearson, R², Spearman), regresión X sobre Y con verificación de la
   propiedad `r² = b_yx · b_xy`, outliers por residuos, inferencia sobre la pendiente, ANOVA y
@@ -91,19 +96,28 @@ cuatrimestres, siguiendo el criterio de los datos utilizados:
 
 | Sección | Datos | Contenido |
 | :--- | :--- | :--- |
-| **PRIMER CUATRIMESTRE** (Descriptiva, Probabilidades y VA) | Muestra histórica **pre-cargada** (n = 100 consultas) | Frecuencias sin agrupar y agrupadas, histograma + polígono, ojiva, tallo-hoja, moda y asimetría, medidas de posición y dispersión (con P10/P90), CV por doctor y box-plot; probabilidades con el modelo normal, binomial (P(X=k), F(k), E(X), V(X)), Ley de los Grandes Números, distribución muestral de la media (TCL), test t e IC 95% para la media, test z e IC 95% para la proporción |
+| **PRIMER CUATRIMESTRE** (Unidad 1 · Estadística Descriptiva) | Muestra histórica **pre-cargada** (n = 100 consultas) | Población/muestra y tipos de variables, frecuencias sin agrupar y agrupadas (Sturges), histograma + polígono, ojiva con cuartiles y percentiles marcados, tallo-hoja, moda y asimetría, medidas de posición (cuartiles y percentiles P10–P90), varianza y desvío poblacional y muestral, CV por doctor, box-plot y conclusión de la Unidad 1 |
 | **SEGUNDO CUATRIMESTRE** (Bivariada, Correlación y Regresión) | **Datos en vivo** (turnos reales atendidos) | Espera y demora, tabla de contingencia, asociación lineal (covarianza, Pearson, R², Spearman), dispersión con recta y centroide, outliers por residuos, regresión X sobre Y con `r² = b_yx·b_xy`, calibración del modelo, inferencia sobre la pendiente β, ANOVA, residuos, box-plots y outliers de Tukey reales, probabilidades de la operación y detalle de turnos |
 
-Las conclusiones e interpretación socio-técnica **no se muestran en el panel del analista**: se generan
+La sección del **primer cuatrimestre** está organizada siguiendo el temario de la **Unidad 1
+(Estadística Descriptiva)**, como un recorrido visible en 3 pasos numerados con su pregunta guía
+y una tarjeta de cierre:
+
+1. **Ordenar los datos** — tarjeta con la muestra cruda (n = 100 valores), tipos de variables, frecuencias sin agrupar y agrupadas (Sturges), tallo-hoja.
+2. **Visualizar la forma** — histograma + polígono, ojiva con cuartiles y percentiles marcados, moda y asimetría.
+3. **Resumir y comparar** — KPIs, medidas de posición y dispersión (varianza y desvío poblacional y muestral), CV por doctor, box-plot.
+4. **Conclusión de la Unidad 1** — tarjeta final con el resumen del análisis usando SOLO temas del temario (sin probabilidades ni inferencia).
+
+Las conclusiones detalladas e interpretación socio-técnica **generadas automáticamente** (con la
+verificación de cada valor) no se muestran en el panel del analista: se generan
 con el endpoint `GET /api/analyst/conclusiones` (también `GET /api/admin/stats/conclusiones`, visibles
 en el panel del admin) y se documentan en un archivo externo al proyecto
 (`conclusiones-analista-verificadas.md`) con la verificación de cada valor. Cada conclusión indica el
 conjunto de datos del que proviene: la muestra histórica (primer cuatrimestre) o la operación en vivo
 (segundo cuatrimestre).
 
-Nota: el **Percentil 90** aparece con dos estimadores distintos y diferenciados en el panel:
-`P90 muestral` (interpolación sobre los datos ordenados) y `Percentil 90 del modelo
-normal` (`μ + z₀.₉₀·σ`), ambos dentro del primer cuatrimestre.
+Nota: el **Percentil 90** mostrado en el panel es el muestral (interpolación sobre los datos
+ordenados), que es el estimador que pide la Unidad 1 del temario.
 
 ## Puesta en Marcha
 

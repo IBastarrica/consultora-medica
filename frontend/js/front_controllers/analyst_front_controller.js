@@ -14,9 +14,8 @@ const analystFrontController = {
                 apiService.request('/analyst/turnos/analisis')
             ]);
 
-            statsRenderer.renderDescriptiva(descriptiva, regresion);
+            statsRenderer.renderDescriptiva(descriptiva, regresion, unidad1);
             statsRenderer.renderBoxplot('boxplotMuestra', descriptiva.boxplot, 'Tiempo de atención (min)');
-            statsRenderer.renderProbabilidades(descriptiva, 'tablaProbabilidades', regresion);
             statsRenderer.renderUnidad1(unidad1);
             statsRenderer.renderTurnosAnalisis(analisisTurnos);
             statsRenderer.renderBoxplot('boxplotReales', analisisTurnos.boxplot, 'Tiempo real (min)');
