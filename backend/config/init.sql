@@ -182,7 +182,25 @@ INSERT INTO turnos (id_paciente, id_doctor, fecha_turno, hora_turno, estado, tie
 (24, 4, CURDATE() + INTERVAL 5 DAY, '10:00:00', 'Activo', 36.2, NULL),
 (27, 2, CURDATE() + INTERVAL 5 DAY, '11:00:00', 'Activo', 17.8, NULL),
 (10, 1, CURDATE() + INTERVAL 5 DAY, '11:30:00', 'Activo', 26.6, NULL),
-(18, 2, CURDATE() + INTERVAL 4 DAY, '10:00:00', 'Activo', 16.2, NULL);
+(18, 2, CURDATE() + INTERVAL 4 DAY, '10:00:00', 'Activo', 16.2, NULL),
+-- Turnos futuros adicionales (posteriores al 3 de diciembre, no se vencen para la demostración)
+(9, 3, CURDATE() + INTERVAL 6 DAY, '09:30:00', 'Activo', 39.0, NULL),
+(26, 3, CURDATE() + INTERVAL 6 DAY, '10:15:00', 'Activo', 42.5, NULL),
+(16, 3, CURDATE() + INTERVAL 7 DAY, '09:00:00', 'Activo', 41.0, NULL),
+(18, 2, CURDATE() + INTERVAL 7 DAY, '08:30:00', 'Activo', 16.5, NULL),
+(22, 3, CURDATE() + INTERVAL 8 DAY, '10:30:00', 'Activo', 38.5, NULL),
+(24, 1, CURDATE() + INTERVAL 8 DAY, '09:30:00', 'Activo', 27.5, NULL),
+(27, 2, CURDATE() + INTERVAL 9 DAY, '09:00:00', 'Activo', 18.0, NULL),
+(17, 1, CURDATE() + INTERVAL 9 DAY, '10:00:00', 'Activo', 23.0, NULL),
+(12, 2, CURDATE() + INTERVAL 10 DAY, '09:45:00', 'Activo', 22.5, NULL),
+(25, 4, CURDATE() + INTERVAL 10 DAY, '09:00:00', 'Activo', 22.0, NULL),
+(12, 1, CURDATE() + INTERVAL 11 DAY, '11:00:00', 'Activo', 21.5, NULL),
+(21, 4, CURDATE() + INTERVAL 12 DAY, '10:00:00', 'Activo', 21.0, NULL),
+(14, 5, CURDATE() + INTERVAL 12 DAY, '09:30:00', 'Activo', 26.0, NULL),
+(15, 4, CURDATE() + INTERVAL 13 DAY, '11:00:00', 'Activo', 18.5, NULL),
+(20, 5, CURDATE() + INTERVAL 14 DAY, '10:15:00', 'Activo', 27.5, NULL),
+(23, 5, CURDATE() + INTERVAL 15 DAY, '11:30:00', 'Activo', 19.5, NULL),
+(13, 5, CURDATE() + INTERVAL 16 DAY, '09:00:00', 'Activo', 32.5, NULL);
 
 -- 8. Muestra estadística: exactamente 100 consultas médicas (n = 100)
 INSERT INTO consultas (id_consulta, edad_paciente, id_doctor, anios_experiencia_doc, tiempo_atencion_min, fecha_consulta) VALUES

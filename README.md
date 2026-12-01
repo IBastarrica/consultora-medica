@@ -145,7 +145,7 @@ ordenados), que es el estimador que pide la Unidad 1 del temario.
    cp .env.example .env
    # Editar .env solo si tus credenciales de MariaDB difieren (DB_HOST/DB_USER/DB_PASS)
    ```
-6. **Crear la base de datos** (crea BD, usuario PoLP, tablas, stored procedures y datos semilla: 27 usuarios, 5 doctores, 100 consultas y ~49 turnos):
+6. **Crear la base de datos** (crea BD, usuario PoLP, tablas, stored procedures y datos semilla: 27 usuarios, 5 doctores, 100 consultas y 66 turnos):
    ```bash
    npm run db:setup
    ```
