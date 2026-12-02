@@ -9,7 +9,7 @@ i18n Singleton y frontend Zero-innerHTML.
 
 | Rol | Usuario semilla | Permisos |
 | :--- | :--- | :--- |
-| **paciente** | `pepe` / `123456` (también `maria`) | Reservar turnos, ver y cancelar sus turnos |
+| **paciente** | `pepe` / `123456` (también `bruno`) | Reservar turnos, ver y cancelar sus turnos |
 | **medico** | `dr.perez`, `dra.gomez`, `dr.rodriguez`, `dra.blanco`, `dr.martinez` / `123456` | Ver turnos asignados con datos de pacientes y modificarlos (estado, hora, duración, notas) |
 | **analista** | `analista` / `123456` | Ver todo el análisis estadístico: descriptiva (CV por doctor), regresión, correlación de Pearson, R² y outliers |
 | **admin** | `admin` / `123456` | Gestionar usuarios y roles, CRUD de doctores, ver todos los turnos y acceder al análisis de datos |
@@ -159,7 +159,7 @@ ordenados), que es el estimador que pide la Unidad 1 del temario.
    npm start
    ```
    👉 Abrir `http://localhost:4000` y entrar con los usuarios semilla (todos con contraseña `123456`):
-   `admin`, `analista`, `pepe`/`maria` (pacientes), `dr.perez`/`dra.gomez`/`dr.rodriguez`/`dra.blanco`/`dr.martinez` (médicos).
+   `admin`, `analista`, `pepe`/`bruno` (pacientes), `dr.perez`/`dra.gomez`/`dr.rodriguez`/`dra.blanco`/`dr.martinez` (médicos).
 
 ### Flujo B — Ya está todo instalado (después de cada cambio)
 

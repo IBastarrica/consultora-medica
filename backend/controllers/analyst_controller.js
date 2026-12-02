@@ -82,12 +82,25 @@ class AnalystController {
 
             const ordenados = doctores.filter(d => d.n >= 2).sort((a, b) => a.cv - b.cv);
 
-            // Datos para box-plot y outliers de Tukey (muestra)
+            // Orden de presentación de la TABLA descriptiva: Gómez, Rodríguez, Martínez, Blanco y Pérez.
+            const ordenTabla = [2, 3, 5, 4, 1];
+            doctores.sort((a, b) => {
+                const pa = ordenTabla.indexOf(a.id_doctor);
+                const pb = ordenTabla.indexOf(b.id_doctor);
+                return (pa === -1 ? 99 : pa) - (pb === -1 ? 99 : pb);
+            });
+
+            // Datos para box-plot y outliers de Tukey (muestra).
+            // El box-plot sigue el mismo orden que la tabla: Gómez, Rodríguez, Martínez, Blanco y Pérez.
+            const ordenBoxplot = [2, 3, 5, 4, 1];
             const boxplot = [{ label: 'Global (n=100)', valores: [...todosLosTiempos] }]
-                .concat(doctores.filter(d => d.n >= 2).map(d => ({
-                    label: d.medico,
-                    valores: porDoctor.get(d.id_doctor).tiempos
-                })));
+                .concat(ordenBoxplot
+                    .map(id => doctores.find(d => d.id_doctor === id))
+                    .filter(d => d && d.n >= 2)
+                    .map(d => ({
+                        label: d.medico,
+                        valores: porDoctor.get(d.id_doctor).tiempos
+                    })));
             const outliersIqrGlobal = stats.outliersIQR(todosLosTiempos);
             const outliersIqrDoctores = doctores.filter(d => d.n >= 2).map(d => ({
                 id_doctor: d.id_doctor,

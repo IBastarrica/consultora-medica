@@ -100,8 +100,6 @@ const statsRenderer = {
             filas.push(
                 ['Varianza muestral s²', Number(g.varianza).toFixed(2)],
                 ['Desvío estándar muestral s (min)', Number(g.desviacion).toFixed(2)],
-                ['Varianza poblacional σ²', Number(g.varianza * (g.n - 1) / g.n).toFixed(2)],
-                ['Desvío estándar poblacional σ (min)', Number(Math.sqrt(g.varianza * (g.n - 1) / g.n)).toFixed(2)],
                 ['Coeficiente de Variación', Number(g.cv).toFixed(2) + '%']
             );
 
